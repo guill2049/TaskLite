@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TaskLite, um gerenciador de tarefas com acompanhamento de progresso e armazenamento local.">
+  <meta name="theme-color" content="#f2f6fc">
+  <title>TaskLite — Minhas tarefas</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner layout-width">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>TaskLite<span class="brand-period">.</span></span>
+      </div>
+      <div class="storage-status" id="storage-status" role="status">
+        <span class="storage-dot" aria-hidden="true"></span>
+        <span id="storage-label">Armazenamento local</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout-width">
+    <div class="page-heading">
+      <p class="today">
+        <span class="calendar-mark" aria-hidden="true"></span>
+        <time id="today"></time>
+      </p>
+      <h1>Minhas tarefas</h1>
+    </div>
+
+    <div class="dashboard">
+      <section class="card tasks-card" aria-labelledby="tasks-title">
+        <h2 id="tasks-title">Lista de tarefas</h2>
+
+        <form class="task-form" id="task-form">
+          <label class="visually-hidden" for="task-title">Nova tarefa</label>
+          <input id="task-title" name="title" type="text" maxlength="150" placeholder="Escreva uma nova tarefa…" autocomplete="off" required>
+          <button class="add-button" type="submit">
+            <span class="plus-mark" aria-hidden="true"></span>
+            Adicionar
+          </button>
+        </form>
+
+        <div class="filter-bar" id="filters" role="group" aria-label="Filtrar tarefas">
+          <button type="button" data-filter="all" aria-pressed="true">Todas</button>
+          <button type="button" data-filter="pending" aria-pressed="false">Pendentes</button>
+          <button type="button" data-filter="completed" aria-pressed="false">Concluídas</button>
+        </div>
+
+        <ul class="task-list" id="task-list" aria-label="Tarefas" hidden></ul>
+
+        <div class="empty-state" id="empty-state">
+          <div class="empty-illustration" aria-hidden="true">
+            <span class="empty-sheet">
+              <span class="sheet-line sheet-line-checked"></span>
+              <span class="sheet-line"></span>
+              <span class="sheet-line"></span>
+            </span>
+          </div>
+          <p class="empty-title" id="empty-title">Nenhuma tarefa ainda</p>
+          <p class="empty-description" id="empty-description">Adicione sua primeira tarefa no campo acima.</p>
+        </div>
+
+        <noscript><p class="noscript-note">Ative o JavaScript no navegador para gerenciar suas tarefas.</p></noscript>
+      </section>
+
+      <aside class="sidebar" aria-label="Visão geral das tarefas">
+        <section class="progress-card" aria-labelledby="progress-title">
+          <div class="progress-text">
+            <h2 id="progress-title">Progresso</h2>
+            <p id="progress-caption">0 de 0 concluídas</p>
+          </div>
+          <div class="progress-ring" id="progress-ring" role="progressbar" aria-label="Percentual de tarefas concluídas" aria-valuenow="0">
+            <span id="progress-value" aria-hidden="true">0%</span>
+          </div>
+        </section>
+
+        <section class="card summary-card" aria-labelledby="summary-title">
+          <h2 id="summary-title">Resumo</h2>
+          <dl class="metrics">
+            <div class="metric">
+              <dt><span class="metric-icon metric-total" aria-hidden="true"><span></span></span>Total</dt>
+              <dd id="total-count">0</dd>
+            </div>
+            <div class="metric">
+              <dt><span class="metric-icon metric-pending" aria-hidden="true"><span></span></span>Pendentes</dt>
+              <dd id="pending-count">0</dd>
+            </div>
+            <div class="metric">
+              <dt><span class="metric-icon metric-completed" aria-hidden="true"><span></span></span>Concluídas</dt>
+              <dd id="completed-count">0</dd>
+            </div>
+          </dl>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <template id="task-template">
+    <li class="task-item">
+      <label class="task-label">
+        <input class="visually-hidden task-toggle" type="checkbox">
+        <span class="task-check" aria-hidden="true"></span>
+        <span class="task-text"></span>
+      </label>
+      <button class="delete-button" type="button" title="Excluir tarefa">
+        <span class="trash-mark" aria-hidden="true"></span>
+      </button>
+    </li>
+  </template>
+
+  <div class="feedback" id="feedback" role="status" aria-atomic="true"></div>
+</body>
+</html>
